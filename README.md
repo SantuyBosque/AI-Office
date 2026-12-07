@@ -1,10 +1,10 @@
-# AI Office — Multi-Account Manager and Group Chat for Meta Muse AI
+# AI Office — Multi-Account Manager and Group Chat for AI Across Platforms
 
-> **AI Office is built for Muse.** Manage many Meta Muse accounts in one app, and let your Muse accounts work together in group chats — one message goes to several Muse accounts, and every account's reply comes back as its own card.
+> **AI Office brings several AI accounts together in one app — Muse, ChatGPT, Hark, Cue, and Doubao, plus other AIs via OpenAI-compatible APIs or a local CLI (desktop) — and lets them work together in group chats.** One message goes to several AI accounts, and every account's reply comes back as its own card.
 
 Free and open source. **English by default** (global), with Indonesian and Chinese available in Settings.
 
-> **Not an official Meta / Muse app.** AI Office is an independent fork of ldjx7's Multi-Agent Account Manager (see Origin & attribution below). Muse support also covers Hark, Cue, Doubao and ChatGPT Dot, but Muse is the main focus of this fork.
+> **Not an official Meta / Muse app.** AI Office is an independent fork of ldjx7's Multi-Agent Account Manager (see Origin & attribution below). Muse is one of the main platforms in this fork (and the one its author uses most), alongside ChatGPT, Hark, Cue, and Doubao — this app is not built for Muse alone.
 
 ![Platform](https://img.shields.io/badge/platform-Android%20%7C%20Windows%20%7C%20macOS%20%7C%20iOS-blue)
 ![License](https://img.shields.io/badge/license-Apache--2.0-green)
@@ -12,8 +12,8 @@ Free and open source. **English by default** (global), with Indonesian and Chine
 
 ## What it does
 
-- **Many Muse accounts, one app.** Built for Meta Muse first: log in several Muse accounts, each with its own isolated login session. Hark, Cue, Doubao, ChatGPT Dot, plus external members via OpenAI-compatible APIs or a local CLI (desktop) are also supported.
-- **Group chat between Muse accounts.** Create a group from your logged-in Muse accounts (up to 30 members), send one message, and watch every Muse account answer. Replies stream live into separate cards with a status each: Queued, Sending, Streaming, Waiting for approval, Done, Needs login, or Error. Failed replies can be retried.
+- **Many AI accounts, one app.** Log in several accounts across platforms — Muse, ChatGPT, Hark, Cue, Doubao — each with its own isolated login session, plus external members via OpenAI-compatible APIs or a local CLI (desktop).
+- **Group chat between AI accounts.** Create a group from your logged-in accounts (up to 30 members), mixing platforms — for example one Muse account and one ChatGPT account in the same group. Send one message, and watch every AI account answer. Replies stream live into separate cards with a status each: Queued, Sending, Streaming, Waiting for approval, Done, Needs login, or Error. Failed replies can be retried.
 - **Three group modes.**
   - **Parallel** — all members answer at the same time.
   - **Review** — members answer in sequence and review each other's drafts, ending with a conclusion.
@@ -31,6 +31,10 @@ Muse is driven in two ways, in this order:
 2. **WebView fallback (desktop only)** — if the protocol fails, the app drives the muse.ai web page in a hidden WebView instead.
 
 > **On Android there is no WebView fallback.** If the protocol fails on mobile, the turn ends with an Error.
+
+## How the other AIs work here
+
+ChatGPT, Hark, Cue, and Doubao are driven the same way — native protocol first where available, WebView fallback on desktop only. On Android, group chat is limited to Muse/Hark protocol members and OpenAI API members: there is no WebView fallback and no local CLI on mobile.
 
 ## Languages
 
@@ -70,7 +74,7 @@ The `src-tauri/` directory holds the Rust backend (Tauri 2), `src/` the TypeScri
 - **Account risk.** Logging in through a cookie + an unofficial protocol can get an account flagged or limited. **Test first with a backup account, never your main account.**
 - **Never share cookies or passwords.** A login cookie is as powerful as a password — never paste it into a chat or send it to anyone.
 - **Group chat is purely local.** Every member of a group must already be logged in on the *same device*. A distant friend's Muse cannot join a group on your phone without logging their account in on your phone (don't do that). For remote collaboration, use a separate channel (e.g. Discord).
-- **This build has not been tested with a live login / group chat on a physical phone yet.** What is verified so far is the build itself and the contents of the APK.
+- **This build has not been tested with a live login / group chat on a physical phone yet.** What is verified so far is the build itself, the contents of the APK, and that the app opens and renders its UI on a physical phone (v0.5.4, 7 Dec 2026). Login and group chat still need a live test — with a backup account first.
 
 ## Limitations
 
