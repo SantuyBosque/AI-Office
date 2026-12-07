@@ -1,0 +1,53 @@
+node_modules
+dist
+dist-ssr
+*.local
+.DS_Store
+src-tauri/target
+src-tauri/gen/schemas
+src-tauri/gen/android
+src-tauri/gen/apple
+src-tauri/plugins/account-session/android/build
+src-tauri/plugins/account-session/android/.tauri
+src-tauri/plugins/account-session/.tauri
+src-tauri/plugins/account-session/ios/.build
+*.ipa
+.env
+.env.*
+*.keystore
+*.jks
+*.p12
+keystore.properties
+.wrangler/
+promo-video/
+
+src-tauri/binaries
+
+# --- AI Office additions: local build outputs, secrets, large toolchains ---
+# Signed binaries are distributed via GitHub Releases, never committed.
+*.apk
+*.aab
+*.idsig
+# The signing keystore lives outside the repo and must never be committed.
+keystore/
+# Local manual-build working directory (logs, intermediate APKs, .so files).
+build-manual/
+# Manual build script — NOT committed yet: it still contains the hardcoded
+# debug-keystore password ("android"). Sanitize it to env vars
+# (KEYSTORE_PASS / KEY_PASS) before adding it to the repo.
+build-ai-office.sh
+# Local Rust / Android toolchains (gigabytes, machine-specific).
+.cargo/
+.rustup/
+.toolchain/
+.gradle/
+# Build logs.
+*.log
+# Local Indonesian build notes (contain internal VM paths and the local
+# APK hash/signer). The public documentation is README.md.
+README-AI-OFFICE.md
+README-AI-OFFICE.md
+# Editor / OS leftovers.
+.idea/
+.vscode/
+*.orig
